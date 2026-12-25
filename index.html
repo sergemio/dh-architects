@@ -12,6 +12,8 @@
 <meta property="og:image" content="https://sergemio.github.io/dh-architects/img/share.jpg">
 <meta name="robots" content="noindex"><!-- aperçu : à retirer à la mise en ligne définitive -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%231f5b45' stroke-width='8'%3E%3Ccircle cx='46' cy='66' r='30'/%3E%3Cpath d='M76 8v58M16 108h74'/%3E%3C/svg%3E">
+<script>/* animation au défilement si le navigateur sait décoder les images ; sinon, vues fixes */
+if('VideoDecoder' in window&&'OffscreenCanvas' in window&&location.protocol!=='file:'&&!(navigator.connection&&navigator.connection.saveData)&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('motion')</script>
 <link rel="preload" href="fonts/unbounded-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -24,7 +26,7 @@
 :root{
   --board:#f3f6f5; --shade:#dbe1df; --line:#b9c3bf; --graphite:#4f5a56; --ink:#14261f;
   --cedar:#1f5b45; --cedar-deep:#164534; --cedar-tint:#e1ebe6; --sun:#ffc24a; --alert:#a8321f;
-  --sky-top:#dde2ec; --sky-bot:#f6ece2;
+  --sky:246 236 226;
   --f1:64px; --f2:42px; --f3:32px; --f4:20px; --f5:16px; --f6:14px;
   --gut:40px;
 }
@@ -53,7 +55,7 @@ a{color:inherit}
 
 /* En-tête */
 .head{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:32px;padding:16px var(--gut);transition:background-color .25s}
-.head.solid{background:rgb(243 246 245/.9);backdrop-filter:blur(12px)}
+.head.solid{background:rgb(243 246 245/.96)}
 .logo{display:flex;align-items:center;gap:16px;margin-right:auto;text-decoration:none;font:500 var(--f5)/20px Geist,system-ui,sans-serif}
 .logo svg{height:48px;width:auto}
 .head nav{display:flex;gap:32px}
@@ -62,19 +64,22 @@ a{color:inherit}
 .head .btn{min-height:44px;padding:12px 24px}
 
 /* Maquette fixe derrière le texte */
-.stage-view{position:fixed;inset:0;height:100lvh;z-index:0;background:linear-gradient(var(--sky-top),var(--sky-bot) 78%)}
-.stage-view canvas,.stage-view picture,.stage-view img{position:absolute;inset:0;width:100%;height:100%}
-.stage-view img{object-fit:cover;object-position:center}
-.stage-view canvas{opacity:0;transition:opacity .7s}
-.stage-view picture{transition:opacity .5s .5s}
-.stage-view::after{content:"";position:absolute;inset:0;background:var(--sky-bot);-webkit-mask-image:linear-gradient(90deg,#000 0,rgb(0 0 0/.92) 16%,rgb(0 0 0/.7) 29%,rgb(0 0 0/.34) 41%,rgb(0 0 0/.1) 52%,transparent 62%);mask-image:linear-gradient(90deg,#000 0,rgb(0 0 0/.92) 16%,rgb(0 0 0/.7) 29%,rgb(0 0 0/.34) 41%,rgb(0 0 0/.1) 52%,transparent 62%);opacity:var(--scrim,1)}
-.ready .stage-view canvas{opacity:1}
-.ready .stage-view picture{opacity:0}
+.stage-view{position:fixed;inset:0;height:100lvh;z-index:0;overflow:hidden;background:rgb(var(--sky))}
+.stage-view>*,.stage-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage-view canvas{opacity:0}
+.stage-view canvas.on{opacity:1}
+.stage-view .still{opacity:0;transition:opacity .14s}
+.stage-view .still.on{opacity:1;transition:opacity .3s}
+html:not(.motion) .stage-view .still{transition:opacity .6s}
+#volume{visibility:hidden}
+@media (max-aspect-ratio:9/10){.stage-view canvas,.stage-view img{object-position:50% 0}}
+.stage-view::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(var(--sky)) 0,rgb(var(--sky)/.92) 16%,rgb(var(--sky)/.7) 29%,rgb(var(--sky)/.34) 41%,rgb(var(--sky)/.1) 52%,rgb(var(--sky)/0) 62%);opacity:var(--scrim,1);will-change:opacity}
 
 /* Étapes */
 .stages{position:relative;z-index:1;pointer-events:none}
 .stage{min-height:150vh;min-height:150svh}
 .stage.hero{min-height:125svh}
+.motion .stage + .stage{margin-top:100vh;margin-top:100svh} /* un écran de plus entre deux textes : la maquette a le temps de se transformer */
 .panel{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding:40px var(--gut);max-width:640px}
 .panel>*{pointer-events:auto}
 .panel p{max-width:440px}
@@ -89,7 +94,7 @@ a{color:inherit}
 .sunbox input{position:absolute;inset:-8px 0 0;width:100%;height:84px;margin:0;opacity:0;cursor:grab;touch-action:pan-y}
 .sunbox input:active{cursor:grabbing}
 .sunbox input:focus-visible+svg{outline:3px solid var(--cedar);outline-offset:0;border-radius:8px}
-.no-3d .sunbox{display:none}
+html:not(.motion) .sunbox{display:none}
 
 /* Calculateur */
 .calc{width:440px;max-width:100%;display:grid;gap:12px}
@@ -183,7 +188,7 @@ a{color:inherit}
   .head{padding:12px var(--gut);gap:12px}
   .head nav,.head .btn{display:none}
   .logo svg{height:44px}
-  .stage-view::after{-webkit-mask-image:linear-gradient(transparent 40%,#000 58%);mask-image:linear-gradient(transparent 40%,#000 58%)}
+  .stage-view::after{background:linear-gradient(rgb(var(--sky)/0) 40%,rgb(var(--sky)) 58%)}
   #projects,#studio,#request{scroll-margin-top:64px}
   .stages{padding-bottom:0}
   .stage{min-height:145svh}
@@ -200,7 +205,7 @@ a{color:inherit}
   .head a{pointer-events:auto}
   .sunbox .hint{display:none}
   .calc{width:100%;gap:4px}
-  .feas .panel{gap:8px;background:linear-gradient(transparent 28%,var(--sky-bot) 40%)}
+  .feas .panel{gap:8px;background:linear-gradient(rgb(var(--sky)/0) 28%,rgb(var(--sky)) 40%)}
   .result{padding-top:8px;gap:8px}
   .calc .note{margin-top:4px}
   .calc-intro{display:none}
@@ -219,11 +224,25 @@ a{color:inherit}
   .cell{padding:12px 16px}
   .send .btn{flex:1 1 100%}
   .foot{padding-bottom:112px}
-  .bar{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:56px 1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgb(243 246 245/.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);transition:transform .25s,visibility .25s}
+  .bar{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:56px 1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgb(243 246 245/.97);border-top:1px solid var(--line);transition:transform .25s,visibility .25s}
   .bar .btn{min-height:52px;padding:8px 12px}
   .bar.away{transform:translateY(110%);visibility:hidden}
 }
+/* tablette verticale : image entière, remontée pour rester au-dessus du texte */
+@media (max-aspect-ratio:9/10) and (min-aspect-ratio:3/5){
+  .stage-view>*{height:200vw;transform:translateY(-14vw)}
+  .feas .panel{background:linear-gradient(rgb(var(--sky)/0) 40%,rgb(var(--sky)) 52%)}
+}
+/* téléphone couché : le texte passe devant une image voilée */
+@media (max-width:900px) and (max-height:480px){
+  .head{position:absolute}
+  .stage-view::after{background:rgb(var(--sky)/.8)!important}
+  .panel{padding-top:12px!important}
+  .feas .panel{background:none!important}
+  .feas .step,.feas h2{display:none}
+}
 @media (max-width:900px) and (max-height:700px){
+  .stage-view::after{background:linear-gradient(rgb(var(--sky)/0) 18%,rgb(var(--sky)/.94) 42%)}
   :root{--f1:32px;--f2:20px}
   .calc .note{display:none}
 }
@@ -257,10 +276,11 @@ a{color:inherit}
 
 <div class="stage-view" aria-hidden="true">
   <picture>
-    <source media="(max-width:900px)" srcset="img/model-mobile.webp">
-    <img src="img/model-desktop.webp" alt="" fetchpriority="high" decoding="async">
+    <source media="(max-aspect-ratio:9/10)" srcset="anim/m-dawn.webp">
+    <img src="anim/d-dawn.webp" alt="" fetchpriority="high" decoding="async">
   </picture>
   <canvas id="model"></canvas>
+  <svg id="volume" fill="none" stroke-linejoin="round"><path fill="#1f5b45" fill-opacity=".07" stroke="#1f5b45" stroke-width="1.5"/><path fill="#14261f" fill-opacity=".2"/><path fill="#2f7a5f" fill-opacity=".22"/><path stroke="#1f5b45" stroke-width="1.5"/></svg>
 </div>
 
 <main class="stages" id="top">
@@ -277,7 +297,7 @@ a{color:inherit}
           <input id="sun" type="range" min="0" max="1000" step="10" value="160" aria-label="Time of day in Beirut">
           <svg viewBox="0 0 240 76" fill="none" aria-hidden="true"><path d="M12 62a108 50 0 0 1 216 0" stroke="#4f5a56" stroke-dasharray="2 6" stroke-linecap="round" stroke-width="1.500"/><path d="M0 62h240" stroke="#4f5a56"/><circle id="sun-dot" cx="25" cy="38" r="11" fill="#ffc24a" stroke="#14261f" stroke-width="1.500"/></svg>
         </div>
-        <span>Beirut, <output id="sun-time" for="sun">08:00</output></span><span class="hint">. Drag the sun to see today’s shadows.</span>
+        <span>Beirut, <output id="sun-time" for="sun">07:00</output></span><span class="hint"> in December. Drag the sun to move the shadows.</span>
       </div>
     </div>
   </section>
@@ -528,17 +548,8 @@ a{color:inherit}
 
   /* En-tête, barre mobile, logo qui se trace au défilement */
   const strokes = $$('#mark path, #mark circle'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const panels = $$('.panel'), view = $('.stage-view');
   const onScroll = () => {
     const vh = innerHeight;
-    // le texte s'efface pendant que la maquette change
-    let scrim = 0;
-    panels.forEach((p) => {
-      const off = p.getBoundingClientRect().top / vh;
-      const o = Math.min(1, Math.max(0, off > 0 ? 1.35 - off * 2.4 : 1 + off * 4.5));
-      p.style.opacity = o; p.style.visibility = o ? '' : 'hidden'; scrim = Math.max(scrim, o);
-    });
-    view.style.setProperty('--scrim', scrim.toFixed(3));
     $('.head').classList.toggle('solid', $('#projects').getBoundingClientRect().top < 80);
     $('#bar').classList.toggle('away', $('#request').getBoundingClientRect().top < vh * 0.55);
     const r = $('#mark').getBoundingClientRect(), p = still ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
@@ -546,11 +557,9 @@ a{color:inherit}
   };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
-  /* La 3D se charge après l'affichage de la page */
-  const load3d = () => { const s = document.createElement('script'); s.src = 'model.js'; s.async = true; s.onerror = () => document.documentElement.classList.add('no-3d'); document.head.append(s); };
-  const soon = () => ('requestIdleCallback' in window ? requestIdleCallback(load3d, { timeout: 1200 }) : setTimeout(load3d, 200));
-  if (navigator.connection?.saveData) document.documentElement.classList.add('no-3d');
-  else if (document.readyState === 'complete') soon(); else addEventListener('load', soon);
+  /* L'animation se charge après l'affichage de la page */
+  const start = () => { const s = document.createElement('script'); s.src = 'player.js'; document.head.append(s); };
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
 })();
 </script>
 </body>
