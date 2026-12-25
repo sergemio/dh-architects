@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DH Architects | Dany Halabi, architect DPLG and urban planner in Beirut</title>
+<meta name="description" content="Dany Halabi, architect DPLG and urban planner in Beirut. Homes, hotels, public buildings and urban design. Request a site assessment, a feasibility study or a quotation on WhatsApp.">
+<meta name="theme-color" content="#e2ebed">
+<meta property="og:title" content="DH Architects, Beirut">
+<meta property="og:description" content="Walk through it before it's built. Request a feasibility study or a quotation.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sergemio.github.io/dh-architects/img/share.jpg">
+<meta name="robots" content="noindex"><!-- aperçu : à retirer à la mise en ligne définitive -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%231f5b45' stroke-width='8'%3E%3Ccircle cx='46' cy='66' r='30'/%3E%3Cpath d='M76 8v58M16 108h74'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/unbounded-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"DH Architects","url":"https://www.dharchitects.com/","telephone":"+9613696906","email":"info@dharchitects.com","address":{"@type":"PostalAddress","streetAddress":"Gedco 1 Center, Horch Tabet","addressLocality":"Beirut","addressCountry":"LB"},"founder":{"@type":"Person","name":"Dany Halabi","jobTitle":"Architect DPLG and urban planner"},"areaServed":["Lebanon","France","Iraq","United Arab Emirates"]}
+</script>
+<style>
+@font-face{font-family:Unbounded;src:url(fonts/unbounded-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Unbounded fallback";src:local("Verdana");size-adjust:112%;ascent-override:88%}
+:root{
+  --board:#f3f6f5; --shade:#dbe1df; --line:#b9c3bf; --graphite:#4f5a56; --ink:#14261f;
+  --cedar:#1f5b45; --cedar-deep:#164534; --cedar-tint:#e1ebe6; --sun:#ffc24a; --alert:#a8321f;
+  --sky-top:#dde2ec; --sky-bot:#f6ece2;
+  --f1:64px; --f2:42px; --f3:32px; --f4:20px; --f5:16px; --f6:14px;
+  --gut:40px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 var(--f4)/28px Geist,system-ui,sans-serif;color:var(--ink);background:var(--board);overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Unbounded fallback",sans-serif;font-weight:300;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:var(--f1);line-height:1.12}
+h2{font-size:var(--f2);line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cedar);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;z-index:30;background:#fff;padding:12px 16px}
+.skip:focus{left:16px}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:16px 32px;border:1px solid transparent;border-radius:28px;font:500 var(--f5)/20px Geist,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .18s,border-color .18s,transform .18s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-main{background:var(--cedar);color:#fff}
+.btn-main:hover{background:var(--cedar-deep)}
+.btn-line{border-color:var(--ink);background:rgb(255 255 255/.5)}
+.btn-line:hover{background:#fff}
+.btn:active{transform:scale(.98)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.link{display:inline-flex;align-items:center;min-height:44px;font:500 var(--f5)/20px Geist,system-ui,sans-serif;text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+.link:hover{color:var(--cedar);text-decoration-thickness:2px}
+
+/* En-tête */
+.head{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:32px;padding:16px var(--gut);transition:background-color .25s}
+.head.solid{background:rgb(243 246 245/.9);backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:16px;margin-right:auto;text-decoration:none;font:500 var(--f5)/20px Geist,system-ui,sans-serif}
+.logo svg{height:48px;width:auto}
+.head nav{display:flex;gap:32px}
+.head nav a{font:500 var(--f5)/20px Geist,system-ui,sans-serif;text-decoration:none;padding:12px 0}
+.head nav a:hover{color:var(--cedar);text-decoration:underline;text-underline-offset:8px}
+.head .btn{min-height:44px;padding:12px 24px}
+
+/* Maquette fixe derrière le texte */
+.stage-view{position:fixed;inset:0;height:100lvh;z-index:0;background:linear-gradient(var(--sky-top),var(--sky-bot) 78%)}
+.stage-view canvas,.stage-view picture,.stage-view img{position:absolute;inset:0;width:100%;height:100%}
+.stage-view img{object-fit:cover;object-position:center}
+.stage-view canvas{opacity:0;transition:opacity .7s}
+.stage-view picture{transition:opacity .5s .5s}
+.stage-view::after{content:"";position:absolute;inset:0;background:var(--sky-bot);-webkit-mask-image:linear-gradient(90deg,#000 0,rgb(0 0 0/.92) 16%,rgb(0 0 0/.7) 29%,rgb(0 0 0/.34) 41%,rgb(0 0 0/.1) 52%,transparent 62%);mask-image:linear-gradient(90deg,#000 0,rgb(0 0 0/.92) 16%,rgb(0 0 0/.7) 29%,rgb(0 0 0/.34) 41%,rgb(0 0 0/.1) 52%,transparent 62%);opacity:var(--scrim,1)}
+.ready .stage-view canvas{opacity:1}
+.ready .stage-view picture{opacity:0}
+
+/* Étapes */
+.stages{position:relative;z-index:1;pointer-events:none}
+.stage{min-height:150vh;min-height:150svh}
+.stage.hero{min-height:125svh}
+.panel{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding:40px var(--gut);max-width:640px}
+.panel>*{pointer-events:auto}
+.panel p{max-width:440px}
+.panel .btns,.panel .link{margin-top:16px}
+.hero .panel{max-width:760px}
+.step{font:500 var(--f5)/20px Geist,system-ui,sans-serif;color:var(--cedar)}
+.hero-sun{position:absolute;right:calc(var(--gut) - 100vw + 100%);right:var(--gut)}
+.sunbox{position:absolute;left:calc(100vw - 240px - var(--gut) * 2);bottom:32px;width:240px;text-align:center;font-size:var(--f6);line-height:18px;color:var(--graphite)}
+.sunbox svg{display:block;width:240px;height:76px;overflow:visible}
+.sunbox output{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.sunbox .arc{position:relative}
+.sunbox input{position:absolute;inset:-8px 0 0;width:100%;height:84px;margin:0;opacity:0;cursor:grab;touch-action:pan-y}
+.sunbox input:active{cursor:grabbing}
+.sunbox input:focus-visible+svg{outline:3px solid var(--cedar);outline-offset:0;border-radius:8px}
+.no-3d .sunbox{display:none}
+
+/* Calculateur */
+.calc{width:440px;max-width:100%;display:grid;gap:12px}
+.calc label{display:grid;grid-template-columns:1fr auto;font-size:var(--f5);line-height:24px}
+.calc output{font-weight:600;font-variant-numeric:tabular-nums}
+.calc input{grid-column:1/-1;width:100%;height:44px;margin:-8px 0;accent-color:var(--cedar);cursor:pointer}
+.result{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;padding-top:16px;border-top:1px solid var(--ink)}
+.result div{font-size:var(--f6);line-height:18px;color:var(--graphite)}
+.result b{display:block;font:300 var(--f4)/28px Unbounded,"Unbounded fallback",sans-serif;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.note a{display:inline-flex;align-items:center;min-height:44px}
+.note{font-size:var(--f6);line-height:18px;color:var(--graphite)}
+
+/* Types de bâtiments */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tabs button,.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:1px solid var(--line);border-radius:24px;background:rgb(255 255 255/.6);font:500 var(--f5)/20px Geist,system-ui,sans-serif;color:var(--ink);cursor:pointer;transition:background-color .18s,border-color .18s}
+.tabs button:hover,.chip:hover span{border-color:var(--ink)}
+.tabs button[aria-selected=true],.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.type-text{min-height:84px}
+
+/* Projets */
+.work{position:relative;z-index:2;background:#fff;display:grid;gap:32px;justify-items:start;padding:40px var(--gut)}
+.work-head{display:grid;grid-template-columns:6fr 5fr;gap:16px 40px;align-items:end;width:100%;padding-top:40px}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;width:100%;align-items:end}
+.work figure{display:grid;gap:12px;min-width:0}
+.work .full{grid-column:1/-1}
+.work figure a{display:block;overflow:hidden;cursor:zoom-in}
+.work img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.work .full img{aspect-ratio:21/9;object-fit:cover}
+.work figure a:hover img{transform:scale(1.02)}
+.work figcaption{font-size:var(--f5);line-height:24px;color:var(--graphite)}
+.work figcaption b{font-weight:600;color:var(--ink);margin-right:12px}
+#zoom{margin:auto;padding:0;border:0;background:none;max-width:96vw;max-height:96vh}
+#zoom[open]{display:grid;gap:16px;justify-items:center}
+#zoom img{display:block;max-width:96vw;max-height:82vh;width:auto;height:auto}
+#zoom::backdrop{background:rgb(20 38 31/.86)}
+
+/* Studio */
+.studio{position:relative;z-index:2;background:var(--board);min-height:100svh;display:grid;grid-template-columns:5fr 6fr;gap:40px;align-items:center;padding:40px var(--gut)}
+.studio-draw{width:min(100%,520px);justify-self:center;display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:end}
+.studio-draw img{display:block;width:100%;height:auto}
+.studio-draw svg{width:100%;height:auto;display:block}
+.studio-draw .guide{stroke:var(--line);stroke-width:1}
+.studio-draw .mark{stroke:var(--cedar);stroke-width:9}
+.studio-draw path,.studio-draw circle{stroke-dasharray:1;stroke-dashoffset:var(--d,0)}
+.bio{display:grid;gap:16px;max-width:600px}
+.bio .title{font-weight:500;color:var(--cedar)}
+.facts{display:grid;margin-top:16px;border-top:1px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:var(--f5);line-height:24px}
+.facts dt{color:var(--graphite)}
+.facts dd{margin:0}
+
+/* Demande : le cartouche d'un plan */
+.ask{position:relative;z-index:2;background:var(--cedar-tint);min-height:100svh;display:grid;grid-template-columns:4fr 7fr;gap:40px;align-items:center;padding:40px var(--gut)}
+.ask-text{display:grid;gap:16px;align-content:center}
+.direct{display:grid;margin-top:16px;justify-items:start}
+.direct a{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-weight:500;text-decoration:none}
+.direct a:hover{color:var(--cedar);text-decoration:underline;text-underline-offset:8px}
+.offices{display:grid;gap:16px;font-size:var(--f5);line-height:24px}
+.offices dt{font-weight:600}
+.offices dd{margin:0}
+.offices a{display:inline-flex;align-items:center;min-height:44px}
+.direct svg{width:24px;height:24px;color:var(--cedar)}
+.sheet{background:#fff;border:2px solid var(--ink);display:grid;grid-template-columns:1fr 1fr}
+.cell{border:0;border-bottom:1px solid var(--ink);padding:16px 20px;min-width:0;display:grid;gap:8px;align-content:start}
+.cell.wide{grid-column:1/-1}
+.cell.left{border-right:1px solid var(--ink)}
+.cell>label,.cell legend{font-size:var(--f6);line-height:18px;color:var(--graphite);padding:0}
+.cell legend{float:left;width:100%;margin-bottom:8px}
+.cell input[type=text],.cell input[type=number],.cell textarea{width:100%;border:0;padding:4px 0;background:none;font:500 var(--f4)/28px Geist,system-ui,sans-serif;color:var(--ink);resize:none;border-radius:0;appearance:textfield}
+.cell input::-webkit-inner-spin-button{-webkit-appearance:none;display:none}
+.cell input::placeholder,.cell textarea::placeholder{color:#76827d;font-weight:400}
+.cell:has(input[type=text]:focus,input[type=number]:focus,textarea:focus){background:var(--cedar-tint)}
+.cell input[type=text]:focus,.cell input[type=number]:focus,.cell textarea:focus{outline:0;box-shadow:0 2px 0 var(--cedar)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;clear:both}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip input:focus-visible+span{outline:3px solid var(--cedar);outline-offset:3px}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:20px}
+.err{flex-basis:100%;font-size:var(--f5);line-height:20px;color:var(--alert)}
+.err:empty{display:none}
+.cell.bad{box-shadow:inset 0 0 0 2px var(--alert)}
+
+.foot{position:relative;z-index:2;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;padding:32px var(--gut);font-size:var(--f5);line-height:24px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:4px}
+
+.bar{display:none}
+
+@media (max-width:900px){
+  :root{--gut:20px;--f1:42px;--f2:32px}
+  body{font-size:var(--f5);line-height:24px}
+  .head{padding:12px var(--gut);gap:12px}
+  .head nav,.head .btn{display:none}
+  .logo svg{height:44px}
+  .stage-view::after{-webkit-mask-image:linear-gradient(transparent 40%,#000 58%);mask-image:linear-gradient(transparent 40%,#000 58%)}
+  #projects,#studio,#request{scroll-margin-top:64px}
+  .stages{padding-bottom:0}
+  .stage{min-height:145svh}
+  .panel{justify-content:flex-end;gap:12px;max-width:none;padding:76px var(--gut) 88px}
+  .hero .panel{padding-bottom:88px}
+  .panel p{max-width:none}
+  .panel .btns,.panel .link{margin-top:4px}
+  .panel .btns .btn{flex:1 1 auto;padding:16px 20px}
+  .hero .btns .btn-line{display:none}
+  .sunbox{position:absolute;left:auto;right:var(--gut);top:12px;bottom:auto;width:112px}
+  .sunbox svg{width:112px;height:36px}
+  .sunbox input{height:60px}
+  .head{pointer-events:none}
+  .head a{pointer-events:auto}
+  .sunbox .hint{display:none}
+  .calc{width:100%;gap:4px}
+  .feas .panel{gap:8px;background:linear-gradient(transparent 28%,var(--sky-bot) 40%)}
+  .result{padding-top:8px;gap:8px}
+  .calc .note{margin-top:4px}
+  .calc-intro{display:none}
+  .type-text{min-height:72px}
+  .tabs button{padding:8px 12px}
+  .studio,.ask{grid-template-columns:minmax(0,1fr);min-height:0;gap:32px;padding:40px var(--gut)}
+  .studio-draw{width:min(100%,360px);justify-self:start}
+  .work-head,.work-grid{grid-template-columns:minmax(0,1fr)}
+  .work-head{padding-top:20px}
+  .work .full img{aspect-ratio:4/3}
+  .work figcaption b{display:block}
+  .work .btn{width:100%}
+  .facts div{grid-template-columns:112px 1fr}
+  .sheet{grid-template-columns:minmax(0,1fr)}
+  .cell.left{border-right:0}
+  .cell{padding:12px 16px}
+  .send .btn{flex:1 1 100%}
+  .foot{padding-bottom:112px}
+  .bar{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:56px 1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgb(243 246 245/.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);transition:transform .25s,visibility .25s}
+  .bar .btn{min-height:52px;padding:8px 12px}
+  .bar.away{transform:translateY(110%);visibility:hidden}
+}
+@media (max-width:900px) and (max-height:700px){
+  :root{--f1:32px;--f2:20px}
+  .calc .note{display:none}
+}
+@media (min-width:901px) and (max-height:720px){:root{--f1:42px;--f2:32px}.panel{gap:12px;padding-top:80px}}
+@media (min-width:901px) and (max-width:1180px){:root{--f1:42px;--f2:32px}.panel{max-width:480px}.hero .panel{max-width:520px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#request">Skip to the request form</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300v-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200c0 1.300.9 2.600 1.100 2.700.1.200 1.900 2.900 4.500 4 1.700.7 2.300.8 3.200.6.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.2-.2-.5-.4Z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" d="M5 3.500h3.500l1.700 4.300-2.200 1.700a12 12 0 0 0 6.500 6.500l1.700-2.200 4.300 1.700V19a1.500 1.500 0 0 1-1.500 1.500A15.500 15.500 0 0 1 3.500 5 1.500 1.500 0 0 1 5 3.500Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" d="M3 5.500h18v13H3zM3 6l9 7 9-7"/></symbol>
+</svg>
+
+<header class="head">
+  <a class="logo" href="#top" aria-label="DH Architects, back to top">
+    <svg viewBox="0 0 176 112" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="43" cy="66" r="32"/><path d="M78 4v64M92 4v94M92 66a32 32 0 0 1 64 0v32"/><path d="M10 107h146" stroke-width="4"/></svg>
+    <span>DH Architects</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#approach">Services</a>
+    <a href="#buildings">Buildings</a>
+    <a href="#projects">Projects</a>
+    <a href="#studio">Dany Halabi</a>
+  </nav>
+  <a class="btn btn-main" href="#request">Start a project</a>
+</header>
+
+<div class="stage-view" aria-hidden="true">
+  <picture>
+    <source media="(max-width:900px)" srcset="img/model-mobile.webp">
+    <img src="img/model-desktop.webp" alt="" fetchpriority="high" decoding="async">
+  </picture>
+  <canvas id="model"></canvas>
+</div>
+
+<main class="stages" id="top">
+  <section class="stage hero" data-stage="hero">
+    <div class="panel">
+      <h1>Walk through it before it’s built</h1>
+      <p>Dany Halabi, architect DPLG and urban planner in Beirut, designs homes, hotels, public buildings and neighbourhoods. You visit yours in real-time 3D while it can still change.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="#request" data-need="Feasibility study">Request a feasibility study</a>
+        <a class="btn btn-line" data-wa href="https://wa.me/9613696906"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp Dany</a>
+      </div>
+      <div class="sunbox">
+        <div class="arc">
+          <input id="sun" type="range" min="0" max="1000" step="10" value="160" aria-label="Time of day in Beirut">
+          <svg viewBox="0 0 240 76" fill="none" aria-hidden="true"><path d="M12 62a108 50 0 0 1 216 0" stroke="#4f5a56" stroke-dasharray="2 6" stroke-linecap="round" stroke-width="1.500"/><path d="M0 62h240" stroke="#4f5a56"/><circle id="sun-dot" cx="25" cy="38" r="11" fill="#ffc24a" stroke="#14261f" stroke-width="1.500"/></svg>
+        </div>
+        <span>Beirut, <output id="sun-time" for="sun">08:00</output></span><span class="hint">. Drag the sun to see today’s shadows.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="land" id="approach">
+    <div class="panel">
+      <p class="step">1. Site assessment</p>
+      <h2>It starts with your land</h2>
+      <p>Slope, access, views, neighbours, sun. Dany reads the plot with you and tells you what it makes easy and what it makes expensive.</p>
+      <a class="link" href="#request" data-need="Site assessment">Request a site assessment</a>
+    </div>
+  </section>
+
+  <section class="stage feas" data-stage="feasibility">
+    <div class="panel">
+      <p class="step">2. Feasibility study</p>
+      <h2>See what it can carry</h2>
+      <p class="calc-intro">Enter your plot and its two zoning ratios. The model shows the volume they allow.</p>
+      <form class="calc" id="calc">
+        <label>Plot area<output id="o-plot"></output><input id="c-plot" type="range" min="300" max="6000" step="50" value="1000"></label>
+        <label>Ground coverage<output id="o-cover"></output><input id="c-cover" type="range" min="10" max="60" step="5" value="25"></label>
+        <label>Total floor area ratio<output id="o-ratio"></output><input id="c-ratio" type="range" min="0.1" max="4" step="0.1" value="0.8"></label>
+        <div class="result" aria-live="polite">
+          <div><b id="r-foot"></b>ground floor</div><div><b id="r-total"></b>all floors</div><div><b id="r-floors"></b>high</div>
+        </div>
+        <p class="note">Indicative. Setbacks, height limits and slope change the result; the study checks them.</p>
+      </form>
+      <a class="btn btn-main" href="#request" data-need="Feasibility study" data-land>Ask Dany to check my plot</a>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="concept">
+    <div class="panel">
+      <p class="step">3. Concept design</p>
+      <h2>Simple volumes first</h2>
+      <p>Where the house sits, what it looks at, where the light comes in. At this point changing your mind means moving a block.</p>
+      <a class="link" href="#request" data-need="Concept design">Talk about a concept</a>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="inside">
+    <div class="panel">
+      <p class="step">4. Real-time 3D</p>
+      <h2>Then step inside</h2>
+      <p>Stand in the living room, check the height of the arches, see where the sun falls at ten in the morning. Fix what feels wrong now.</p>
+      <a class="link" href="#request" data-need="3D walkthrough">Ask for a 3D walkthrough</a>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="build">
+    <div class="panel">
+      <p class="step">5. Quotation</p>
+      <h2>A price, then a building</h2>
+      <p>Drawings and materials set down clearly enough to be priced, so you know what you are committing to before work begins.</p>
+      <a class="btn btn-main" href="#request" data-need="Quotation">Request a quotation</a>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="types" id="buildings">
+    <div class="panel">
+      <h2>From one house to a whole district</h2>
+      <div class="tabs" role="tablist" aria-label="Type of building">
+        <button role="tab" aria-selected="true" aria-controls="type-text" data-type="home">Homes</button>
+        <button role="tab" aria-selected="false" aria-controls="type-text" data-type="hotel" tabindex="-1">Hotels</button>
+        <button role="tab" aria-selected="false" aria-controls="type-text" data-type="public" tabindex="-1">Public</button>
+        <button role="tab" aria-selected="false" aria-controls="type-text" data-type="urban" tabindex="-1">Urban</button>
+      </div>
+      <p class="type-text" id="type-text" role="tabpanel" aria-live="polite">Private houses and apartments, designed from the plot to the interior.</p>
+      <a class="btn btn-main" id="type-cta" href="#request" data-project="Home">Discuss a home</a>
+      <p class="note">Study models made for this page. <a href="#projects">See Dany’s projects</a></p>
+    </div>
+  </section>
+</main>
+
+<section class="work" id="projects">
+  <div class="work-head">
+    <h2>From a stone house to an airport</h2>
+    <p>Projects by DH Architects, in 3D views and drawn façades. Select one to enlarge it.</p>
+  </div>
+  <div class="work-grid">
+    <figure class="full">
+      <a href="img/airport-1600.webp" data-zoom><img src="img/airport-720.webp" srcset="img/airport-720.webp 720w, img/airport-1080.webp 1080w, img/airport-1600.webp 1600w" sizes="(max-width:900px) 92vw, 94vw" width="1920" height="960" loading="lazy" decoding="async" alt="Aerial 3D view of Babylon Airport with its runway, control tower and planted grounds"></a>
+      <figcaption><b>Babylon Airport</b>Runway, control tower and terminal grounds</figcaption>
+    </figure>
+    <figure class="">
+      <a href="img/airport-buildings-1600.webp" data-zoom><img src="img/airport-buildings-720.webp" srcset="img/airport-buildings-720.webp 720w, img/airport-buildings-1080.webp 1080w, img/airport-buildings-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1920" height="960" loading="lazy" decoding="async" alt="3D view of the green-roofed hangars and white buildings of Babylon Airport"></a>
+      <figcaption><b>Babylon Airport</b>Hangars and buildings</figcaption>
+    </figure>
+    <figure class="">
+      <a href="img/walled-complex-1600.webp" data-zoom><img src="img/walled-complex-720.webp" srcset="img/walled-complex-720.webp 720w, img/walled-complex-1080.webp 1080w, img/walled-complex-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1920" height="960" loading="lazy" decoding="async" alt="3D view of a walled stone complex with a monumental arched gate and towers"></a>
+      <figcaption><b>Walled complex</b>Monumental gate, courtyards and roof gardens</figcaption>
+    </figure>
+    <figure class="">
+      <a href="img/stone-house-1600.webp" data-zoom><img src="img/stone-house-720.webp" srcset="img/stone-house-720.webp 720w, img/stone-house-1080.webp 1080w, img/stone-house-1600.webp 1323w" sizes="(max-width:900px) 92vw, 46vw" width="1323" height="892" loading="lazy" decoding="async" alt="Drawn façade of a stone house with pointed arches and a red tiled roof, on a sloping site"></a>
+      <figcaption><b>Stone house</b>Main façade, set on a slope</figcaption>
+    </figure>
+    <figure class="">
+      <a href="img/timber-building-1600.webp" data-zoom><img src="img/timber-building-720.webp" srcset="img/timber-building-720.webp 720w, img/timber-building-1080.webp 1080w, img/timber-building-1600.webp 1600w" sizes="(max-width:900px) 92vw, 46vw" width="1920" height="1440" loading="lazy" decoding="async" alt="3D view of a building with a folded timber façade and a tall triangular window"></a>
+      <figcaption><b>Timber and glass building</b>Street façade</figcaption>
+    </figure>
+  </div>
+  <a class="btn btn-main" href="#request">Start a project like these</a>
+</section>
+<dialog id="zoom" aria-label="Project image"><img alt=""><form method="dialog"><button class="btn btn-main">Close</button></form></dialog>
+
+<section class="studio" id="studio">
+  <div class="studio-draw">
+    <img src="img/dany-halabi.webp" width="450" height="576" loading="lazy" decoding="async" alt="Dany Halabi">
+    <svg aria-hidden="true" viewBox="0 0 176 116" fill="none" id="mark">
+      <g class="guide"><path pathLength="1" d="M0 34h176M0 66h176M0 98h176"/><path pathLength="1" d="M43 0v116M78 0v116M124 0v116"/><circle pathLength="1" cx="124" cy="66" r="32"/></g>
+      <g class="mark" style="stroke-width:3"><circle pathLength="1" cx="43" cy="66" r="32"/><path pathLength="1" d="M78 4v64"/><path pathLength="1" d="M92 98V4"/><path pathLength="1" d="M92 66a32 32 0 0 1 64 0v32"/><path pathLength="1" d="M10 107h146" style="stroke-width:4"/></g>
+    </svg>
+  </div>
+  <div class="bio">
+    <h2>Dany Halabi</h2>
+    <p class="title">Architect DPLG and urban planner</p>
+    <p>Dany trained in France and Lebanon and holds the French state diploma in architecture. He worked in large regional practices, including Dar Al-Handasah, before running his own.</p>
+    <dl class="facts">
+      <div><dt>Diploma</dt><dd>Architecte DPLG, French state diploma</dd></div>
+      <div><dt>Has worked on</dt><dd>Shopping centres, hotels, hospitals, the Port of Beirut, development in Kfardebian</dd></div>
+      <div><dt>Designs</dt><dd>Architecture, interiors, urban planning</dd></div>
+      <div><dt>Works in</dt><dd>Lebanon, France, Iraq, Abu Dhabi</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="ask" id="request">
+  <div class="ask-text">
+    <h2>Tell Dany about your project</h2>
+    <p>Fill in what you know. It opens as a ready-written message that you check and send yourself.</p>
+    <div class="direct">
+      <a data-wa href="https://wa.me/9613696906"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      <a href="tel:+9613696906"><svg aria-hidden="true"><use href="#i-tel"/></svg>+961 3 696 906</a>
+      <a href="mailto:info@dharchitects.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>info@dharchitects.com</a>
+    </div>
+    <dl class="offices">
+      <div><dt>Beirut</dt><dd>Gedco 1 Center, near St. Rita Church, Horch Tabet<br><a href="tel:+9611484650">+961 1 484 650</a></dd></div>
+      <div><dt>Orléans, France</dt><dd>10 bis quai Cypierre, 45000 Orléans</dd></div>
+    </dl>
+  </div>
+  <form class="sheet" id="form" novalidate>
+    <fieldset class="cell wide" id="cell-need"><legend>I need</legend><div class="chips" id="needs"></div></fieldset>
+    <fieldset class="cell wide"><legend>For</legend><div class="chips" id="kinds"></div></fieldset>
+    <div class="cell left"><label for="f-place">Where is it?</label><input type="text" id="f-place" placeholder="Village or city" autocomplete="off"></div>
+    <div class="cell"><label for="f-area">Plot or floor area, in m²</label><input type="number" id="f-area" inputmode="numeric" min="1" placeholder="If you know it"></div>
+    <div class="cell wide"><label for="f-note">What do you have in mind?</label><textarea id="f-note" rows="2" placeholder="Budget, timing, number of rooms, anything useful"></textarea></div>
+    <div class="cell wide"><label for="f-name">Your name</label><input type="text" id="f-name" autocomplete="name"></div>
+    <div class="send">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-main" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</button>
+      <button class="btn btn-line" type="button" id="by-mail">Send by email</button>
+    </div>
+  </form>
+</section>
+
+<footer class="foot">
+  <span>DH Architects, Beirut and Orléans</span>
+  <span><a href="tel:+9613696906">+961 3 696 906</a></span>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn btn-line" href="tel:+9613696906" aria-label="Call Dany"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
+  <a class="btn btn-line" data-wa href="https://wa.me/9613696906"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn btn-main" href="#request">Request</a>
+</div>
+
+<script>
+(() => {
+  const PHONE = '9613696906', EMAIL = 'info@dharchitects.com';
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const nf = (n) => Math.round(n).toLocaleString('en-US');
+
+  /* Formulaire */
+  const chips = (host, name, list) => { $(host).innerHTML = list.map((v) => `<label class="chip"><input type="radio" name="${name}" value="${v}"><span>${v}</span></label>`).join(''); };
+  chips('#needs', 'need', ['Site assessment', 'Feasibility study', 'Concept design', '3D walkthrough', 'Quotation', 'Not sure yet']);
+  chips("#kinds", "project", ['Home', 'Hotel', 'Public building', 'Urban project', 'Interior']);
+  const pick = (name, v) => { const i = $(`input[name="${name}"][value="${v}"]`); if (i) i.checked = true; clearErr(); };
+  const clearErr = () => { $('#err').textContent = ''; $('#cell-need').classList.remove('bad'); };
+  let landNote = '';
+  const message = () => {
+    const val = (n) => $(`input[name="${n}"]:checked`)?.value;
+    const need = val('need');
+    if (!need) return null;
+    const rows = ['Hello Dany,', need === 'Not sure yet' ? 'I would like to talk about a project.' : `I would like to request: ${need.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}.`, ''];
+    const add = (k, v) => v && rows.push(`${k}: ${v}`);
+    add('Project', val('project')); add('Location', $('#f-place').value.trim());
+    add('Area', $('#f-area').value && nf(+$('#f-area').value) + ' m²'); add('Zoning ratios entered', landNote);
+    add('Details', $('#f-note').value.trim()); add('Name', $('#f-name').value.trim());
+    return { need, text: rows.join('\n') };
+  };
+  const send = (how) => {
+    const m = message();
+    if (!m) { $('#err').textContent = 'Choose what you need first, or pick “Not sure yet”.'; $('#cell-need').classList.add('bad'); $('#cell-need').scrollIntoView({ block: 'center' }); return; }
+    if (how === 'wa') window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(m.text)}`, '_blank', 'noopener');
+    else location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Project request: ' + m.need)}&body=${encodeURIComponent(m.text)}`;
+  };
+  $('#form').addEventListener('submit', (e) => { e.preventDefault(); send('wa'); });
+  $('#by-mail').addEventListener('click', () => send('mail'));
+  $('#needs').addEventListener('change', clearErr);
+  $$('[data-wa]').forEach((a) => { a.href = `https://wa.me/${PHONE}?text=${encodeURIComponent('Hello Dany, I would like to talk about a project.')}`; a.target = '_blank'; a.rel = 'noopener'; });
+
+  /* Calculateur : emprise = terrain x coefficient au sol ; total = terrain x coefficient total */
+  const plot = $('#c-plot'), cover = $('#c-cover'), ratio = $('#c-ratio');
+  const calc = () => {
+    const p = +plot.value, c = +cover.value / 100, r = +ratio.value, n = Math.max(1, Math.ceil(r / c - 1e-9));
+    $('#o-plot').textContent = nf(p) + ' m²'; $('#o-cover').textContent = cover.value + ' %'; $('#o-ratio').textContent = r.toFixed(1);
+    $('#r-foot').textContent = nf(Math.min(p * c, p * r)) + ' m²'; $('#r-total').textContent = nf(p * r) + ' m²'; $('#r-floors').textContent = n + (n > 1 ? ' floors' : ' floor');
+    window.dhLand = [p, c, r];
+    dispatchEvent(new CustomEvent('dh:land', { detail: window.dhLand }));
+  };
+  $('#calc').addEventListener('input', calc); $('#calc').addEventListener('submit', (e) => e.preventDefault()); calc();
+
+  /* Liens qui préremplissent la demande */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href="#request"]');
+    if (!a) return;
+    if (a.dataset.need) pick('need', a.dataset.need);
+    if (a.dataset.project) pick('project', a.dataset.project);
+    if ('land' in a.dataset) { $('#f-area').value = plot.value; landNote = `${cover.value} % ground, ${(+ratio.value).toFixed(1)} total`; }
+  });
+
+  /* Types */
+  const TYPES = {
+    home: ['Private houses and apartments, designed from the plot to the interior.', 'Discuss a home', 'Home'],
+    hotel: ['Rooms, arrival, terraces and everything guests never see, planned as one building.', 'Discuss a hotel', 'Hotel'],
+    public: ['Shopping centres, health and other buildings that many people have to find their way through.', 'Discuss a public building', 'Public building'],
+    urban: ['Streets, blocks and open space, by an architect who is also an urban planner.', 'Discuss an urban project', 'Urban project'],
+  };
+  const tabs = $$('.tabs button');
+  const choose = (b) => {
+    tabs.forEach((t) => { t.setAttribute('aria-selected', t === b); t.tabIndex = t === b ? 0 : -1; });
+    const [txt, cta, project] = TYPES[b.dataset.type];
+    $('#type-text').textContent = txt; $('#type-cta').textContent = cta; $('#type-cta').dataset.project = project;
+    dispatchEvent(new CustomEvent('dh:type', { detail: b.dataset.type }));
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => choose(b));
+    b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); choose(n); } });
+  });
+
+  /* Agrandir un projet */
+  const zoom = $('#zoom');
+  $$('[data-zoom]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!zoom.showModal) return;
+    e.preventDefault(); const i = zoom.querySelector('img'); i.src = a.href; i.alt = a.firstElementChild.alt; zoom.showModal();
+  }));
+  zoom.addEventListener('click', (e) => { if (e.target === zoom) zoom.close(); });
+
+  /* En-tête, barre mobile, logo qui se trace au défilement */
+  const strokes = $$('#mark path, #mark circle'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const panels = $$('.panel'), view = $('.stage-view');
+  const onScroll = () => {
+    const vh = innerHeight;
+    // le texte s'efface pendant que la maquette change
+    let scrim = 0;
+    panels.forEach((p) => {
+      const off = p.getBoundingClientRect().top / vh;
+      const o = Math.min(1, Math.max(0, off > 0 ? 1.35 - off * 2.4 : 1 + off * 4.5));
+      p.style.opacity = o; p.style.visibility = o ? '' : 'hidden'; scrim = Math.max(scrim, o);
+    });
+    view.style.setProperty('--scrim', scrim.toFixed(3));
+    $('.head').classList.toggle('solid', $('#projects').getBoundingClientRect().top < 80);
+    $('#bar').classList.toggle('away', $('#request').getBoundingClientRect().top < vh * 0.55);
+    const r = $('#mark').getBoundingClientRect(), p = still ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+    strokes.forEach((s, i) => s.style.setProperty('--d', Math.min(1, Math.max(0, 1 - (p * 1.7 - i * 0.09) * 1.6)).toFixed(3)));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+
+  /* La 3D se charge après l'affichage de la page */
+  const load3d = () => { const s = document.createElement('script'); s.src = 'model.js'; s.async = true; s.onerror = () => document.documentElement.classList.add('no-3d'); document.head.append(s); };
+  const soon = () => ('requestIdleCallback' in window ? requestIdleCallback(load3d, { timeout: 1200 }) : setTimeout(load3d, 200));
+  if (navigator.connection?.saveData) document.documentElement.classList.add('no-3d');
+  else if (document.readyState === 'complete') soon(); else addEventListener('load', soon);
+})();
+</script>
+</body>
+</html>
